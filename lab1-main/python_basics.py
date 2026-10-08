@@ -1,0 +1,102 @@
+"""Реализация задач на базовый Python."""
+
+from grader_contracts.python_basics import (
+    PositiveIntegerInput,
+    TextInput,
+    VectorPairInput,
+)
+
+
+def count_vowels(data: TextInput) -> int:
+    text = data.value.lower()
+    return sum(1 for ch in text if ch in "aeiou")
+
+
+def has_unique_characters(data: TextInput) -> bool:
+    text = data.value
+    return len(text) == len(set(text))
+
+
+def count_one_bits(data: PositiveIntegerInput) -> int:
+    number = data.value
+    return bin(number).count("1")
+
+
+def multiplicative_persistence(data: PositiveIntegerInput) -> int:
+    number = data.value
+    steps = 0
+
+    while number >= 10:
+        product = 1
+        for digit in str(number):
+            product *= int(digit)
+        number = product
+        steps += 1
+
+    return steps
+
+
+def mse(data: VectorPairInput) -> float:
+    predicted = data.predicted
+    expected = data.expected
+    n = len(predicted)
+
+    return sum((p - e) ** 2 for p, e in zip(predicted, expected)) / n
+
+
+def prime_factorization(data: PositiveIntegerInput) -> str:
+    number = data.value
+
+    if number == 1:
+        return "1"
+
+    factors = []
+    divisor = 2
+
+    while divisor * divisor <= number:
+        if number % divisor == 0:
+            power = 0
+            while number % divisor == 0:
+                number //= divisor
+                power += 1
+
+            if power == 1:
+                factors.append(f"({divisor})")
+            else:
+                factors.append(f"({divisor}**{power})")
+
+        divisor += 1 if divisor == 2 else 2
+
+    if number > 1:
+        factors.append(f"({number})")
+
+    return "".join(factors)
+
+
+def pyramid(data: PositiveIntegerInput) -> int | str:
+    cube_count = data.value
+    total = 0
+    k = 1
+
+    while total < cube_count:
+        total += k * k
+        if total == cube_count:
+            return k
+        k += 1
+
+    return "It is impossible"
+
+
+def is_balanced_number(data: PositiveIntegerInput) -> bool:
+    number_str = str(data.value)
+    n = len(number_str)
+    mid = n // 2
+
+    if n % 2 == 1:
+        left = number_str[:mid]
+        right = number_str[mid + 1:]
+    else:
+        left = number_str[:mid - 1]
+        right = number_str[mid + 1:]
+
+    return sum(map(int, left)) == sum(map(int, right))
